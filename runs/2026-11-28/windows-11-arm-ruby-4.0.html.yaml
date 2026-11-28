@@ -18,7 +18,7 @@ environment_config:
   name: ci-ruby-4.0-windows-11-arm
   description: CI environment for Ruby 4.0 on windows-11-arm
   kind: local
-  created_at: '2026-11-28T10:41:49Z'
+  created_at: '2026-11-28T17:06:36Z'
   ruby_build_tag: '4.0'
 benchmark_config:
   name: full-html
@@ -60,6 +60,15 @@ benchmark_result:
       streaming: true
       stax: false
   - format: xml
+    name: nokogiri
+    version: 1.19.7
+    features:
+      xpath: true
+      namespaces: true
+      validation: true
+      streaming: true
+      stax: true
+  - format: xml
     name: oga
     version: '3.5'
     features:
@@ -70,7 +79,7 @@ benchmark_result:
       stax: false
   - format: xml
     name: leptris
-    version: 1.9.443.0
+    version: 1.9.385.0
     features:
       xpath: true
       namespaces: true
@@ -79,7 +88,7 @@ benchmark_result:
       stax: true
   - format: xml
     name: leptris-xsd
-    version: 1.9.443.0
+    version: 1.9.385.0
     features:
       xpath: false
       namespaces: false
@@ -88,7 +97,7 @@ benchmark_result:
       stax: false
   - format: xml
     name: leptris-schematron
-    version: 1.9.443.0
+    version: 1.9.385.0
     features:
       xpath: false
       namespaces: false
@@ -142,21 +151,19 @@ benchmark_result:
       symbol_keys: false
       custom_types: false
   - format: json
-    name: yeptris-schema
-    version: 0.6.79.0
-    features:
-      pretty_print: false
-      streaming: false
-      symbol_keys: false
-      custom_types: false
-  - format: json
     name: yeptris-json
-    version: 0.6.79.0
+    version: 0.6.48.0
     features:
       pretty_print: false
       streaming: false
       symbol_keys: false
       custom_types: false
+  - format: html
+    name: nokogiri
+    version: 1.19.7
+    features:
+      html5: true
+      xpath: true
   - format: html
     name: oga
     version: '3.5'
@@ -165,13 +172,13 @@ benchmark_result:
       xpath: false
   - format: html
     name: leptris
-    version: 1.9.443.0
+    version: 1.9.385.0
     features:
       html5: false
       xpath: true
   - format: html
     name: leptris-whatwg
-    version: 1.9.443.0
+    version: 1.9.385.0
     features:
       html5: true
       xpath: true
@@ -182,7 +189,7 @@ benchmark_result:
       streaming: false
   - format: yaml
     name: yeptris-yaml
-    version: 0.6.79.0
+    version: 0.6.48.0
     features:
       streaming: true
   - format: toml
@@ -211,7 +218,7 @@ benchmark_result:
       multiline_strings: true
   - format: toml
     name: teptris
-    version: 0.3.33.1
+    version: 0.3.9.1
     features:
       comments: false
       arrays_of_tables: true
@@ -225,139 +232,188 @@ benchmark_result:
       canonical: false
   - format: cbor
     name: yeptris-cbor
-    version: 0.6.79.0
+    version: 0.6.48.0
     features:
       streaming: false
       canonical: false
   parsing:
+  - adapter: nokogiri
+    format: html
+    data_size: small
+    time_per_iterations: 0.0002136000000518834
+    time_per_iteration: 2.136000000518834e-05
+    iterations_per_second: 46816.47938937735
+    iterations_count: 10
   - adapter: oga
     format: html
     data_size: small
-    time_per_iterations: 0.0008101999999325926
-    time_per_iteration: 8.101999999325926e-05
-    iterations_per_second: 12342.63145005182
+    time_per_iterations: 0.0007244999999329593
+    time_per_iteration: 7.244999999329593e-05
+    iterations_per_second: 13802.62249955188
     iterations_count: 10
   - adapter: leptris
     format: html
     data_size: small
-    time_per_iterations: 0.0001423999999587977
-    time_per_iteration: 1.423999999587977e-05
-    iterations_per_second: 70224.71912144255
+    time_per_iterations: 0.0001408000000537868
+    time_per_iteration: 1.4080000005378679e-05
+    iterations_per_second: 71022.72724559599
     iterations_count: 10
   - adapter: leptris-whatwg
     format: html
     data_size: small
-    time_per_iterations: 0.00012870000000475557
-    time_per_iteration: 1.2870000000475557e-05
-    iterations_per_second: 77700.07769720662
+    time_per_iterations: 0.00010099999985868635
+    time_per_iteration: 1.0099999985868636e-05
+    iterations_per_second: 99009.90112862822
     iterations_count: 10
+  - adapter: nokogiri
+    format: html
+    data_size: medium
+    time_per_iterations: 0.008611199999904784
+    time_per_iteration: 0.0028703999999682614
+    iterations_per_second: 348.38350056126575
+    iterations_count: 3
   - adapter: oga
     format: html
     data_size: medium
-    time_per_iterations: 0.10913330000016686
-    time_per_iteration: 0.03637776666672229
-    iterations_per_second: 27.48931810909606
+    time_per_iterations: 0.11004220000017995
+    time_per_iteration: 0.03668073333339331
+    iterations_per_second: 27.262268475140395
     iterations_count: 3
   - adapter: leptris
     format: html
     data_size: medium
-    time_per_iterations: 0.0019426999999723193
-    time_per_iteration: 0.0006475666666574398
-    iterations_per_second: 1544.2425490517041
+    time_per_iterations: 0.00198909999994612
+    time_per_iteration: 0.0006630333333153734
+    iterations_per_second: 1508.2197979394011
     iterations_count: 3
   - adapter: leptris-whatwg
     format: html
     data_size: medium
-    time_per_iterations: 0.005944600000020728
-    time_per_iteration: 0.0019815333333402427
-    iterations_per_second: 504.6596911465094
+    time_per_iterations: 0.006034700000100202
+    time_per_iteration: 0.0020115666667000673
+    iterations_per_second: 497.1249606360196
     iterations_count: 3
+  - adapter: nokogiri
+    format: html
+    data_size: large
+    time_per_iterations: 0.028954399999975067
+    time_per_iteration: 0.028954399999975067
+    iterations_per_second: 34.537065178379144
+    iterations_count: 1
   - adapter: oga
     format: html
     data_size: large
-    time_per_iterations: 0.35753440000007686
-    time_per_iteration: 0.35753440000007686
-    iterations_per_second: 2.7969336656830364
+    time_per_iterations: 0.39778819999992265
+    time_per_iteration: 0.39778819999992265
+    iterations_per_second: 2.5139006134425164
     iterations_count: 1
   - adapter: leptris
     format: html
     data_size: large
-    time_per_iterations: 0.006235399999923175
-    time_per_iteration: 0.006235399999923175
-    iterations_per_second: 160.37463514968098
+    time_per_iterations: 0.006520600000158083
+    time_per_iteration: 0.006520600000158083
+    iterations_per_second: 153.36012023061625
     iterations_count: 1
   - adapter: leptris-whatwg
     format: html
     data_size: large
-    time_per_iterations: 0.019387999999935346
-    time_per_iteration: 0.019387999999935346
-    iterations_per_second: 51.57829585327701
+    time_per_iterations: 0.019846400000005815
+    time_per_iteration: 0.019846400000005815
+    iterations_per_second: 50.38697194451926
     iterations_count: 1
   generation:
+  - adapter: nokogiri
+    format: html
+    data_size: small
+    time_per_iterations: 0.00033849999999802094
+    time_per_iteration: 3.3849999999802095e-05
+    iterations_per_second: 29542.097489094434
+    iterations_count: 10
   - adapter: oga
     format: html
     data_size: small
-    time_per_iterations: 0.001181099999939761
-    time_per_iteration: 0.00011810999999397608
-    iterations_per_second: 8466.683600465689
+    time_per_iterations: 0.0011279000000286032
+    time_per_iteration: 0.00011279000000286032
+    iterations_per_second: 8866.03422266726
     iterations_count: 10
   - adapter: leptris
     format: html
     data_size: small
-    time_per_iterations: 0.00013030000013714016
-    time_per_iteration: 1.3030000013714016e-05
-    iterations_per_second: 76745.9707557563
+    time_per_iterations: 0.00015759999996589613
+    time_per_iteration: 1.5759999996589613e-05
+    iterations_per_second: 63451.77666347685
     iterations_count: 10
   - adapter: leptris-whatwg
     format: html
     data_size: small
-    time_per_iterations: 0.00014039999996384722
-    time_per_iteration: 1.4039999996384722e-05
-    iterations_per_second: 71225.07124341157
+    time_per_iterations: 0.00014349999992191442
+    time_per_iteration: 1.4349999992191442e-05
+    iterations_per_second: 69686.41118774567
     iterations_count: 10
+  - adapter: nokogiri
+    format: html
+    data_size: medium
+    time_per_iterations: 0.011817099999916536
+    time_per_iteration: 0.003939033333305512
+    iterations_per_second: 253.8693926615827
+    iterations_count: 3
   - adapter: oga
     format: html
     data_size: medium
-    time_per_iterations: 0.10945540000011533
-    time_per_iteration: 0.03648513333337178
-    iterations_per_second: 27.408423887691598
+    time_per_iterations: 0.11003120000009403
+    time_per_iteration: 0.03667706666669801
+    iterations_per_second: 27.264993928971386
     iterations_count: 3
   - adapter: leptris
     format: html
     data_size: medium
-    time_per_iterations: 0.002438499999925625
-    time_per_iteration: 0.0008128333333085417
-    iterations_per_second: 1230.2645069065002
+    time_per_iterations: 0.0025626999999985856
+    time_per_iteration: 0.0008542333333328619
+    iterations_per_second: 1170.6403402667718
     iterations_count: 3
   - adapter: leptris-whatwg
     format: html
     data_size: medium
-    time_per_iterations: 0.0064704000001256645
-    time_per_iteration: 0.0021568000000418883
-    iterations_per_second: 463.6498516230427
+    time_per_iterations: 0.006534200000032797
+    time_per_iteration: 0.002178066666677599
+    iterations_per_second: 459.1227694262407
     iterations_count: 3
+  - adapter: nokogiri
+    format: html
+    data_size: large
+    time_per_iterations: 0.03875700000003235
+    time_per_iteration: 0.03875700000003235
+    iterations_per_second: 25.801790644249177
+    iterations_count: 1
   - adapter: oga
     format: html
     data_size: large
-    time_per_iterations: 0.4567735000000539
-    time_per_iteration: 0.4567735000000539
-    iterations_per_second: 2.1892688608246362
+    time_per_iterations: 0.4202616999998554
+    time_per_iteration: 0.4202616999998554
+    iterations_per_second: 2.3794697446860944
     iterations_count: 1
   - adapter: leptris
     format: html
     data_size: large
-    time_per_iterations: 0.007541099999798462
-    time_per_iteration: 0.007541099999798462
-    iterations_per_second: 132.60664890091968
+    time_per_iterations: 0.007952800000111893
+    time_per_iteration: 0.007952800000111893
+    iterations_per_second: 125.74187707297183
     iterations_count: 1
   - adapter: leptris-whatwg
     format: html
     data_size: large
-    time_per_iterations: 0.0210772000000361
-    time_per_iteration: 0.0210772000000361
-    iterations_per_second: 47.44463211424132
+    time_per_iterations: 0.021848299999874143
+    time_per_iteration: 0.021848299999874143
+    iterations_per_second: 45.770151453694815
     iterations_count: 1
   memory:
+  - adapter: nokogiri
+    format: html
+    data_size: small
+    total_allocated: 330
+    total_retained: 0
+    allocated_memory: 42990
+    retained_memory: 0
   - adapter: oga
     format: html
     data_size: small
@@ -370,14 +426,21 @@ benchmark_result:
     data_size: small
     total_allocated: 150
     total_retained: 0
-    allocated_memory: 8720
+    allocated_memory: 7920
     retained_memory: 0
   - adapter: leptris-whatwg
     format: html
     data_size: small
     total_allocated: 150
     total_retained: 0
-    allocated_memory: 8720
+    allocated_memory: 7920
+    retained_memory: 0
+  - adapter: nokogiri
+    format: html
+    data_size: medium
+    total_allocated: 310
+    total_retained: 0
+    allocated_memory: 7547930
     retained_memory: 0
   - adapter: oga
     format: html
@@ -391,14 +454,21 @@ benchmark_result:
     data_size: medium
     total_allocated: 150
     total_retained: 0
-    allocated_memory: 8720
+    allocated_memory: 7920
     retained_memory: 0
   - adapter: leptris-whatwg
     format: html
     data_size: medium
     total_allocated: 150
     total_retained: 0
-    allocated_memory: 8720
+    allocated_memory: 7920
+    retained_memory: 0
+  - adapter: nokogiri
+    format: html
+    data_size: large
+    total_allocated: 31
+    total_retained: 0
+    allocated_memory: 7532797
     retained_memory: 0
   - adapter: oga
     format: html
@@ -412,55 +482,76 @@ benchmark_result:
     data_size: large
     total_allocated: 15
     total_retained: 0
-    allocated_memory: 872
+    allocated_memory: 792
     retained_memory: 0
   - adapter: leptris-whatwg
     format: html
     data_size: large
     total_allocated: 15
     total_retained: 0
-    allocated_memory: 872
+    allocated_memory: 792
     retained_memory: 0
   xpath:
+  - adapter: nokogiri
+    format: html
+    data_size: small
+    time_per_iterations: 0.000461399999949208
+    time_per_iteration: 4.61399999949208e-05
+    iterations_per_second: 21673.168619637676
+    iterations_count: 10
   - adapter: leptris
     format: html
     data_size: small
-    time_per_iterations: 0.00019189999989066564
-    time_per_iteration: 1.9189999989066564e-05
-    iterations_per_second: 52110.47423500503
+    time_per_iterations: 0.0002686000000267086
+    time_per_iteration: 2.6860000002670858e-05
+    iterations_per_second: 37230.081902478174
     iterations_count: 10
   - adapter: leptris-whatwg
     format: html
     data_size: small
-    time_per_iterations: 0.00021379999998316634
-    time_per_iteration: 2.1379999998316636e-05
-    iterations_per_second: 46772.68475578744
+    time_per_iterations: 0.0002456999998230458
+    time_per_iteration: 2.456999998230458e-05
+    iterations_per_second: 40700.040729353044
     iterations_count: 10
+  - adapter: nokogiri
+    format: html
+    data_size: medium
+    time_per_iterations: 0.00953920000006292
+    time_per_iteration: 0.0031797333333543065
+    iterations_per_second: 314.49178127937483
+    iterations_count: 3
   - adapter: leptris
     format: html
     data_size: medium
-    time_per_iterations: 0.0023350999999820488
-    time_per_iteration: 0.0007783666666606829
-    iterations_per_second: 1284.7415528341667
+    time_per_iterations: 0.0023885999999038177
+    time_per_iteration: 0.0007961999999679392
+    iterations_per_second: 1255.965837779788
     iterations_count: 3
   - adapter: leptris-whatwg
     format: html
     data_size: medium
-    time_per_iterations: 0.006523300000026211
-    time_per_iteration: 0.0021744333333420704
-    iterations_per_second: 459.88993300751855
+    time_per_iterations: 0.006482700000105979
+    time_per_iteration: 0.0021609000000353262
+    iterations_per_second: 462.7701420628683
     iterations_count: 3
+  - adapter: nokogiri
+    format: html
+    data_size: large
+    time_per_iterations: 0.033065599999872575
+    time_per_iteration: 0.033065599999872575
+    iterations_per_second: 30.242911061763696
+    iterations_count: 1
   - adapter: leptris
     format: html
     data_size: large
-    time_per_iterations: 0.006916899999851012
-    time_per_iteration: 0.006916899999851012
-    iterations_per_second: 144.57343607996933
+    time_per_iterations: 0.007202900000038426
+    time_per_iteration: 0.007202900000038426
+    iterations_per_second: 138.83297005298772
     iterations_count: 1
   - adapter: leptris-whatwg
     format: html
     data_size: large
-    time_per_iterations: 0.0204383999998754
-    time_per_iteration: 0.0204383999998754
-    iterations_per_second: 48.92750900295994
+    time_per_iterations: 0.02102270000000317
+    time_per_iteration: 0.02102270000000317
+    iterations_per_second: 47.567629276917295
     iterations_count: 1
