@@ -1,0 +1,38 @@
+platform:
+  platform_string: macos-15-rust-1.100.1
+  kind: native
+  os: macos
+  arch: arm64
+  runtime: rust
+  runtime_version: 1.100.1
+benchmark_config:
+  name: rust-full
+  formats: [json, xml, yaml, toml]
+  operations: [parsing, generation, xpath]
+benchmark_result:
+  serializers:
+    - {name: leptris, format: xml, version: '1.9.0', features: {xpath: true}}
+    - {name: yeptris, format: yaml, version: '0.6.96', features: {}}
+    - {name: yeptris-json, format: json, version: '0.6.96', features: {}}
+    - {name: teptris, format: toml, version: '0.3.33', features: {}}
+    - {name: serde-json, format: json, version: '1.0.154', features: {}}
+    - {name: simd-json, format: json, version: '0.18.1', features: {}}
+    - {name: quick-xml, format: xml, version: '0.42.0', features: {}}
+    - {name: roxmltree, format: xml, version: '0.21.1', features: {}}
+    - {name: yaml-rust2, format: yaml, version: '0.13.0', features: {}}
+    - {name: toml, format: toml, version: '1.1.8', features: {}}
+  parsing:
+    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000007917, iterations_per_second: 126315.257620}
+    - {adapter: yaml-rust2, format: yaml, data_size: small, time_per_iteration: 0.000023321, iterations_per_second: 42880.175637}
+    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.003339139, iterations_per_second: 299.478398}
+    - {adapter: yaml-rust2, format: yaml, data_size: medium, time_per_iteration: 0.008144375, iterations_per_second: 122.784130}
+    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.027828417, iterations_per_second: 35.934491}
+    - {adapter: yaml-rust2, format: yaml, data_size: large, time_per_iteration: 0.120168166, iterations_per_second: 8.321671}
+  generation:
+    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000057750, iterations_per_second: 17316.017316}
+    - {adapter: yaml-rust2, format: yaml, data_size: small, time_per_iteration: 0.000008471, iterations_per_second: 118051.210615}
+    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.002377736, iterations_per_second: 420.568137}
+    - {adapter: yaml-rust2, format: yaml, data_size: medium, time_per_iteration: 0.012052014, iterations_per_second: 82.973686}
+    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.047610042, iterations_per_second: 21.003972}
+    - {adapter: yaml-rust2, format: yaml, data_size: large, time_per_iteration: 0.143440208, iterations_per_second: 6.971546}
+  xpath:
