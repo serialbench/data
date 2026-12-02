@@ -1,0 +1,50 @@
+platform:
+  platform_string: macos-26-intel-js-24.19.0
+  kind: wasm
+  os: macos
+  arch: x86_64
+  runtime: js
+  runtime_version: 24.19.0
+benchmark_config:
+  name: js-full
+  formats: [json, xml, html, yaml, toml, cbor]
+  operations: [parsing, generation, xpath, validation, c14n, diff, plan]
+benchmark_result:
+  serializers:
+    - {name: leptris, format: xml, version: '0.1.94', features: {xpath: true, wasm: true}}
+    - {name: teptris, format: toml, version: '0.3.41', features: {wasm: true}}
+    - {name: yeptris, format: yaml, version: '0.6.97', features: {wasm: true}}
+    - {name: leptris-xsd, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: leptris-schematron, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: leptris-c14n, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: leptris-diff, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: leptris-plan, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: yeptris-plan, format: yaml, version: '0.6.97', features: {wasm: true}}
+    - {name: yeptris-tape, format: json, version: '0.6.97', features: {wasm: true}}
+    - {name: yeptris-json-plan, format: json, version: '0.6.97', features: {wasm: true}}
+    - {name: teptris-plan, format: toml, version: '0.3.41', features: {wasm: true}}
+    - {name: native-json, format: json, version: '24.19.0', features: {native: true}}
+    - {name: fast-xml-parser, format: xml, version: '5.11.2', features: {}}
+    - {name: htmlparser2, format: html, version: '12.0.0', features: {}}
+    - {name: yaml22, format: yaml, version: '2.9.1', features: {}}
+    - {name: smol-toml, format: toml, version: '1.9.1', features: {}}
+    - {name: cbor, format: cbor, version: '10.0.12', features: {}}
+  parsing:
+    - {adapter: native-json, format: json, data_size: small, time_per_iteration: 0.000013843, iterations_per_second: 72238.676587}
+    - {adapter: yeptris-tape, format: json, data_size: small, time_per_iteration: 0.000084163, iterations_per_second: 11881.691620}
+    - {adapter: native-json, format: json, data_size: medium, time_per_iteration: 0.003175919, iterations_per_second: 314.869491}
+    - {adapter: yeptris-tape, format: json, data_size: medium, time_per_iteration: 0.004464500, iterations_per_second: 223.989249}
+    - {adapter: native-json, format: json, data_size: large, time_per_iteration: 0.059077945, iterations_per_second: 16.926791}
+    - {adapter: yeptris-tape, format: json, data_size: large, time_per_iteration: 0.092711176, iterations_per_second: 10.786186}
+  generation:
+    - {adapter: native-json, format: json, data_size: small, time_per_iteration: 0.000008502, iterations_per_second: 117623.534117}
+    - {adapter: native-json, format: json, data_size: medium, time_per_iteration: 0.005970990, iterations_per_second: 167.476406}
+    - {adapter: native-json, format: json, data_size: large, time_per_iteration: 0.072548198, iterations_per_second: 13.783940}
+  xpath:
+  validation:
+  c14n:
+  diff:
+  plan:
+    - {adapter: yeptris-json-plan, format: json, data_size: small, time_per_iteration: 0.000062478, iterations_per_second: 16005.557129}
+    - {adapter: yeptris-json-plan, format: json, data_size: medium, time_per_iteration: 0.011971635, iterations_per_second: 83.530777}
+    - {adapter: yeptris-json-plan, format: json, data_size: large, time_per_iteration: 0.197935748, iterations_per_second: 5.052144}
