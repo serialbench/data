@@ -1,0 +1,47 @@
+platform:
+  platform_string: ubuntu-24.04-arm-rust-1.100.1
+  kind: native
+  os: linux
+  arch: arm64
+  runtime: rust
+  runtime_version: 1.100.1
+benchmark_config:
+  name: rust-full
+  formats: [json, xml, yaml, toml, cbor, html]
+  operations: [parsing, generation, xpath]
+benchmark_result:
+  serializers:
+    - {name: leptris, format: xml, version: '1.9.0', features: {xpath: true}}
+    - {name: yeptris, format: yaml, version: '0.6.107', features: {}}
+    - {name: yeptris-json, format: json, version: '0.6.107', features: {}}
+    - {name: yeptris-tape, format: json, version: '0.6.107', features: {}}
+    - {name: yeptris-plan, format: json, version: '0.6.107', features: {}}
+    - {name: yeptris-cbor, format: cbor, version: '0.6.107', features: {}}
+    - {name: leptris-c14n, format: xml, version: '1.9.0', features: {}}
+    - {name: ciborium, format: cbor, version: '0.2.2', features: {}}
+    - {name: leptris, format: html, version: '1.9.0', features: {html4: true}}
+    - {name: leptris-whatwg, format: html, version: '1.9.0', features: {whatwg: true}}
+    - {name: teptris, format: toml, version: '0.3.34', features: {}}
+    - {name: serde-json, format: json, version: '1.0.154', features: {}}
+    - {name: simd-json, format: json, version: '0.18.1', features: {}}
+    - {name: quick-xml, format: xml, version: '0.42.0', features: {}}
+    - {name: roxmltree, format: xml, version: '0.21.1', features: {}}
+    - {name: yaml-rust2, format: yaml, version: '0.13.0', features: {}}
+    - {name: toml, format: toml, version: '1.1.8', features: {}}
+  parsing:
+    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000002994, iterations_per_second: 333967.872291}
+    - {adapter: yaml-rust2, format: yaml, data_size: small, time_per_iteration: 0.000007656, iterations_per_second: 130623.334552}
+    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.001870508, iterations_per_second: 534.614031}
+    - {adapter: yaml-rust2, format: yaml, data_size: medium, time_per_iteration: 0.007816385, iterations_per_second: 127.936374}
+    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.024639025, iterations_per_second: 40.586022}
+    - {adapter: yaml-rust2, format: yaml, data_size: large, time_per_iteration: 0.099387911, iterations_per_second: 10.061586}
+  generation:
+    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000004919, iterations_per_second: 203293.352307}
+    - {adapter: yaml-rust2, format: yaml, data_size: small, time_per_iteration: 0.000008694, iterations_per_second: 115023.177170}
+    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.002965175, iterations_per_second: 337.248261}
+    - {adapter: yaml-rust2, format: yaml, data_size: medium, time_per_iteration: 0.008957628, iterations_per_second: 111.636697}
+    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.044792302, iterations_per_second: 22.325265}
+    - {adapter: yaml-rust2, format: yaml, data_size: large, time_per_iteration: 0.120310560, iterations_per_second: 8.311822}
+  xpath:
+  plan:
+  c14n:
