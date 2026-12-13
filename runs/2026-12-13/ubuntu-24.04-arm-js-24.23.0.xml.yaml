@@ -1,0 +1,65 @@
+platform:
+  platform_string: ubuntu-24.04-arm-js-24.23.0
+  kind: wasm
+  os: linux
+  arch: arm64
+  runtime: js
+  runtime_version: 24.23.0
+benchmark_config:
+  name: js-full
+  formats: [json, xml, html, yaml, toml, cbor]
+  operations: [parsing, generation, xpath, validation, c14n, diff, plan]
+benchmark_result:
+  serializers:
+    - {name: leptris, format: xml, version: '0.1.94', features: {xpath: true, wasm: true}}
+    - {name: teptris, format: toml, version: '0.3.41', features: {wasm: true}}
+    - {name: yeptris, format: yaml, version: '0.6.104', features: {wasm: true}}
+    - {name: leptris-xsd, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: leptris-schematron, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: leptris-c14n, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: leptris-diff, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: leptris-plan, format: xml, version: '0.1.94', features: {wasm: true}}
+    - {name: yeptris-plan, format: yaml, version: '0.6.104', features: {wasm: true}}
+    - {name: yeptris-tape, format: json, version: '0.6.104', features: {wasm: true}}
+    - {name: yeptris-json-plan, format: json, version: '0.6.104', features: {wasm: true}}
+    - {name: teptris-plan, format: toml, version: '0.3.41', features: {wasm: true}}
+    - {name: native-json, format: json, version: '24.23.0', features: {native: true}}
+    - {name: fast-xml-parser, format: xml, version: '5.11.2', features: {}}
+    - {name: htmlparser2, format: html, version: '12.0.0', features: {}}
+    - {name: yaml22, format: yaml, version: '2.9.1', features: {}}
+    - {name: smol-toml, format: toml, version: '1.9.1', features: {}}
+    - {name: cbor, format: cbor, version: '10.0.12', features: {}}
+  parsing:
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000065413, iterations_per_second: 15287.551194}
+    - {adapter: fast-xml-parser, format: xml, data_size: small, time_per_iteration: 0.000133630, iterations_per_second: 7483.338347}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.003218740, iterations_per_second: 310.680545}
+    - {adapter: fast-xml-parser, format: xml, data_size: medium, time_per_iteration: 0.029282999, iterations_per_second: 34.149508}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.029611304, iterations_per_second: 33.770887}
+    - {adapter: fast-xml-parser, format: xml, data_size: large, time_per_iteration: 0.379651084, iterations_per_second: 2.633997}
+  generation:
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000020428, iterations_per_second: 48951.699358}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.004133044, iterations_per_second: 241.952401}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.051174029, iterations_per_second: 19.541162}
+  xpath:
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000018500, iterations_per_second: 54052.593173}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.003005362, iterations_per_second: 332.738655}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.037832009, iterations_per_second: 26.432643}
+  validation:
+    - {adapter: leptris-xsd, format: xml, data_size: small, time_per_iteration: 0.000035351, iterations_per_second: 28287.422846}
+    - {adapter: leptris-schematron, format: xml, data_size: small, time_per_iteration: 0.000031750, iterations_per_second: 31495.963792}
+    - {adapter: leptris-xsd, format: xml, data_size: medium, time_per_iteration: 0.010026236, iterations_per_second: 99.738330}
+    - {adapter: leptris-schematron, format: xml, data_size: medium, time_per_iteration: 0.007976053, iterations_per_second: 125.375301}
+    - {adapter: leptris-xsd, format: xml, data_size: large, time_per_iteration: 0.558137403, iterations_per_second: 1.791674}
+    - {adapter: leptris-schematron, format: xml, data_size: large, time_per_iteration: 0.139925938, iterations_per_second: 7.146638}
+  c14n:
+    - {adapter: leptris-c14n, format: xml, data_size: small, time_per_iteration: 0.000030974, iterations_per_second: 32285.038145}
+    - {adapter: leptris-c14n, format: xml, data_size: medium, time_per_iteration: 0.008536442, iterations_per_second: 117.144820}
+    - {adapter: leptris-c14n, format: xml, data_size: large, time_per_iteration: 0.112194439, iterations_per_second: 8.913098}
+  diff:
+    - {adapter: leptris-diff, format: xml, data_size: small, time_per_iteration: 0.000026126, iterations_per_second: 38275.460837}
+    - {adapter: leptris-diff, format: xml, data_size: medium, time_per_iteration: 0.008112180, iterations_per_second: 123.271421}
+    - {adapter: leptris-diff, format: xml, data_size: large, time_per_iteration: 0.106803800, iterations_per_second: 9.362963}
+  plan:
+    - {adapter: leptris-plan, format: xml, data_size: small, time_per_iteration: 0.000029835, iterations_per_second: 33517.680577}
+    - {adapter: leptris-plan, format: xml, data_size: medium, time_per_iteration: 0.009918138, iterations_per_second: 100.825373}
+    - {adapter: leptris-plan, format: xml, data_size: large, time_per_iteration: 0.120589658, iterations_per_second: 8.292585}
