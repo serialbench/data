@@ -1,0 +1,47 @@
+platform:
+  platform_string: ubuntu-24.04-rust-1.100.1
+  kind: native
+  os: linux
+  arch: x86_64
+  runtime: rust
+  runtime_version: 1.100.1
+benchmark_config:
+  name: rust-full
+  formats: [json, xml, yaml, toml, cbor, html]
+  operations: [parsing, generation, xpath]
+benchmark_result:
+  serializers:
+    - {name: leptris, format: xml, version: '1.9.0', features: {xpath: true}}
+    - {name: yeptris, format: yaml, version: '0.6.110', features: {}}
+    - {name: yeptris-json, format: json, version: '0.6.110', features: {}}
+    - {name: yeptris-tape, format: json, version: '0.6.110', features: {}}
+    - {name: yeptris-plan, format: json, version: '0.6.110', features: {}}
+    - {name: yeptris-cbor, format: cbor, version: '0.6.110', features: {}}
+    - {name: leptris-c14n, format: xml, version: '1.9.0', features: {}}
+    - {name: ciborium, format: cbor, version: '0.2.2', features: {}}
+    - {name: leptris, format: html, version: '1.9.0', features: {html4: true}}
+    - {name: leptris-whatwg, format: html, version: '1.9.0', features: {whatwg: true}}
+    - {name: teptris, format: toml, version: '0.3.36', features: {}}
+    - {name: serde-json, format: json, version: '1.0.154', features: {}}
+    - {name: simd-json, format: json, version: '0.18.1', features: {}}
+    - {name: quick-xml, format: xml, version: '0.42.0', features: {}}
+    - {name: roxmltree, format: xml, version: '0.21.1', features: {}}
+    - {name: yaml-rust2, format: yaml, version: '0.13.0', features: {}}
+    - {name: toml, format: toml, version: '1.1.8', features: {}}
+  parsing:
+    - {adapter: yeptris-cbor, format: cbor, data_size: small, time_per_iteration: 0.000000888, iterations_per_second: 1126126.126126}
+    - {adapter: ciborium, format: cbor, data_size: small, time_per_iteration: 0.000001734, iterations_per_second: 576867.608884}
+    - {adapter: yeptris-cbor, format: cbor, data_size: medium, time_per_iteration: 0.001434588, iterations_per_second: 697.064082}
+    - {adapter: ciborium, format: cbor, data_size: medium, time_per_iteration: 0.001881899, iterations_per_second: 531.378239}
+    - {adapter: yeptris-cbor, format: cbor, data_size: large, time_per_iteration: 0.017155928, iterations_per_second: 58.288890}
+    - {adapter: ciborium, format: cbor, data_size: large, time_per_iteration: 0.025411940, iterations_per_second: 39.351580}
+  generation:
+    - {adapter: yeptris-cbor, format: cbor, data_size: small, time_per_iteration: 0.000001677, iterations_per_second: 596196.267811}
+    - {adapter: ciborium, format: cbor, data_size: small, time_per_iteration: 0.000002042, iterations_per_second: 489620.054837}
+    - {adapter: yeptris-cbor, format: cbor, data_size: medium, time_per_iteration: 0.002121130, iterations_per_second: 471.446823}
+    - {adapter: ciborium, format: cbor, data_size: medium, time_per_iteration: 0.002143409, iterations_per_second: 466.546588}
+    - {adapter: yeptris-cbor, format: cbor, data_size: large, time_per_iteration: 0.027201900, iterations_per_second: 36.762138}
+    - {adapter: ciborium, format: cbor, data_size: large, time_per_iteration: 0.029293079, iterations_per_second: 34.137757}
+  xpath:
+  plan:
+  c14n:
