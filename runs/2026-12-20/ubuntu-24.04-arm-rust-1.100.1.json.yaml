@@ -1,0 +1,59 @@
+platform:
+  platform_string: ubuntu-24.04-arm-rust-1.100.1
+  kind: native
+  os: linux
+  arch: arm64
+  runtime: rust
+  runtime_version: 1.100.1
+benchmark_config:
+  name: rust-full
+  formats: [json, xml, yaml, toml, cbor, html]
+  operations: [parsing, generation, xpath]
+benchmark_result:
+  serializers:
+    - {name: leptris, format: xml, version: '1.9.0', features: {xpath: true}}
+    - {name: yeptris, format: yaml, version: '0.6.114', features: {}}
+    - {name: yeptris-json, format: json, version: '0.6.114', features: {}}
+    - {name: yeptris-tape, format: json, version: '0.6.114', features: {}}
+    - {name: yeptris-plan, format: json, version: '0.6.114', features: {}}
+    - {name: yeptris-cbor, format: cbor, version: '0.6.114', features: {}}
+    - {name: leptris-c14n, format: xml, version: '1.9.0', features: {}}
+    - {name: ciborium, format: cbor, version: '0.2.2', features: {}}
+    - {name: leptris, format: html, version: '1.9.0', features: {html4: true}}
+    - {name: leptris-whatwg, format: html, version: '1.9.0', features: {whatwg: true}}
+    - {name: teptris, format: toml, version: '0.3.38', features: {}}
+    - {name: serde-json, format: json, version: '1.0.154', features: {}}
+    - {name: simd-json, format: json, version: '0.18.1', features: {}}
+    - {name: quick-xml, format: xml, version: '0.42.0', features: {}}
+    - {name: roxmltree, format: xml, version: '0.21.1', features: {}}
+    - {name: yaml-rust2, format: yaml, version: '0.13.0', features: {}}
+    - {name: toml, format: toml, version: '1.1.8', features: {}}
+  parsing:
+    - {adapter: serde-json, format: json, data_size: small, time_per_iteration: 0.000000970, iterations_per_second: 1031353.135314}
+    - {adapter: simd-json, format: json, data_size: small, time_per_iteration: 0.000001154, iterations_per_second: 866325.911808}
+    - {adapter: yeptris-json, format: json, data_size: small, time_per_iteration: 0.000001381, iterations_per_second: 724270.297675}
+    - {adapter: yeptris-tape, format: json, data_size: small, time_per_iteration: 0.000000181, iterations_per_second: 5534034.311013}
+    - {adapter: serde-json, format: json, data_size: medium, time_per_iteration: 0.001445774, iterations_per_second: 691.670876}
+    - {adapter: simd-json, format: json, data_size: medium, time_per_iteration: 0.000903084, iterations_per_second: 1107.316297}
+    - {adapter: yeptris-json, format: json, data_size: medium, time_per_iteration: 0.001243413, iterations_per_second: 804.238013}
+    - {adapter: yeptris-tape, format: json, data_size: medium, time_per_iteration: 0.000140805, iterations_per_second: 7102.020525}
+    - {adapter: serde-json, format: json, data_size: large, time_per_iteration: 0.028667880, iterations_per_second: 34.882245}
+    - {adapter: simd-json, format: json, data_size: large, time_per_iteration: 0.019407870, iterations_per_second: 51.525489}
+    - {adapter: yeptris-json, format: json, data_size: large, time_per_iteration: 0.015659329, iterations_per_second: 63.859697}
+    - {adapter: yeptris-tape, format: json, data_size: large, time_per_iteration: 0.001672371, iterations_per_second: 597.953445}
+  generation:
+    - {adapter: serde-json, format: json, data_size: small, time_per_iteration: 0.000001405, iterations_per_second: 711895.778458}
+    - {adapter: simd-json, format: json, data_size: small, time_per_iteration: 0.000001891, iterations_per_second: 528792.766115}
+    - {adapter: yeptris-json, format: json, data_size: small, time_per_iteration: 0.000001721, iterations_per_second: 580888.759802}
+    - {adapter: serde-json, format: json, data_size: medium, time_per_iteration: 0.001713958, iterations_per_second: 583.444869}
+    - {adapter: simd-json, format: json, data_size: medium, time_per_iteration: 0.001529630, iterations_per_second: 653.752726}
+    - {adapter: yeptris-json, format: json, data_size: medium, time_per_iteration: 0.001604789, iterations_per_second: 623.135009}
+    - {adapter: serde-json, format: json, data_size: large, time_per_iteration: 0.032341307, iterations_per_second: 30.920210}
+    - {adapter: simd-json, format: json, data_size: large, time_per_iteration: 0.027653437, iterations_per_second: 36.161870}
+    - {adapter: yeptris-json, format: json, data_size: large, time_per_iteration: 0.019298885, iterations_per_second: 51.816465}
+  xpath:
+  plan:
+    - {adapter: yeptris-plan, format: json, data_size: small, time_per_iteration: 0.000000485, iterations_per_second: 2063131.834124}
+    - {adapter: yeptris-plan, format: json, data_size: medium, time_per_iteration: 0.000202033, iterations_per_second: 4949.686437}
+    - {adapter: yeptris-plan, format: json, data_size: large, time_per_iteration: 0.002437509, iterations_per_second: 410.254895}
+  c14n:
