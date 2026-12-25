@@ -1,0 +1,53 @@
+platform:
+  platform_string: ubuntu-24.04-arm-js-24.24.0
+  kind: wasm
+  os: linux
+  arch: arm64
+  runtime: js
+  runtime_version: 24.24.0
+benchmark_config:
+  name: js-full
+  formats: [json, xml, html, yaml, toml, cbor]
+  operations: [parsing, generation, xpath, validation, c14n, diff, plan]
+benchmark_result:
+  serializers:
+    - {name: leptris, format: xml, version: '0.1.123', features: {xpath: true, wasm: true}}
+    - {name: teptris, format: toml, version: '0.3.47', features: {wasm: true}}
+    - {name: yeptris, format: yaml, version: '0.6.119', features: {wasm: true}}
+    - {name: leptris-xsd, format: xml, version: '0.1.123', features: {wasm: true}}
+    - {name: leptris-schematron, format: xml, version: '0.1.123', features: {wasm: true}}
+    - {name: leptris-c14n, format: xml, version: '0.1.123', features: {wasm: true}}
+    - {name: leptris-diff, format: xml, version: '0.1.123', features: {wasm: true}}
+    - {name: leptris-plan, format: xml, version: '0.1.123', features: {wasm: true}}
+    - {name: yeptris-plan, format: yaml, version: '0.6.119', features: {wasm: true}}
+    - {name: yeptris-tape, format: json, version: '0.6.119', features: {wasm: true}}
+    - {name: yeptris-json-plan, format: json, version: '0.6.119', features: {wasm: true}}
+    - {name: teptris-plan, format: toml, version: '0.3.47', features: {wasm: true}}
+    - {name: native-json, format: json, version: '24.24.0', features: {native: true}}
+    - {name: fast-xml-parser, format: xml, version: '5.11.2', features: {}}
+    - {name: htmlparser2, format: html, version: '12.0.0', features: {}}
+    - {name: yaml22, format: yaml, version: '2.9.1', features: {}}
+    - {name: smol-toml, format: toml, version: '1.9.1', features: {}}
+    - {name: cbor, format: cbor, version: '11.0.1', features: {}}
+  parsing:
+    - {adapter: teptris, format: toml, data_size: small, time_per_iteration: 0.000029842, iterations_per_second: 33509.593797}
+    - {adapter: smol-toml, format: toml, data_size: small, time_per_iteration: 0.000026449, iterations_per_second: 37808.898702}
+    - {adapter: teptris, format: toml, data_size: medium, time_per_iteration: 0.000239146, iterations_per_second: 4181.551830}
+    - {adapter: smol-toml, format: toml, data_size: medium, time_per_iteration: 0.000357750, iterations_per_second: 2795.245474}
+    - {adapter: teptris, format: toml, data_size: large, time_per_iteration: 0.002118209, iterations_per_second: 472.096946}
+    - {adapter: smol-toml, format: toml, data_size: large, time_per_iteration: 0.002969674, iterations_per_second: 336.737298}
+  generation:
+    - {adapter: teptris, format: toml, data_size: small, time_per_iteration: 0.000030403, iterations_per_second: 32891.923717}
+    - {adapter: smol-toml, format: toml, data_size: small, time_per_iteration: 0.000069206, iterations_per_second: 14449.551558}
+    - {adapter: teptris, format: toml, data_size: medium, time_per_iteration: 0.000512849, iterations_per_second: 1949.890416}
+    - {adapter: smol-toml, format: toml, data_size: medium, time_per_iteration: 0.000469600, iterations_per_second: 2129.471891}
+    - {adapter: teptris, format: toml, data_size: large, time_per_iteration: 0.004800388, iterations_per_second: 208.316494}
+    - {adapter: smol-toml, format: toml, data_size: large, time_per_iteration: 0.006091200, iterations_per_second: 164.171263}
+  xpath:
+  validation:
+  c14n:
+  diff:
+  plan:
+    - {adapter: teptris-plan, format: toml, data_size: small, time_per_iteration: 0.000011178, iterations_per_second: 89463.843188}
+    - {adapter: teptris-plan, format: toml, data_size: medium, time_per_iteration: 0.000245557, iterations_per_second: 4072.368707}
+    - {adapter: teptris-plan, format: toml, data_size: large, time_per_iteration: 0.001584469, iterations_per_second: 631.126264}
