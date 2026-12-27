@@ -8,9 +8,9 @@ platform:
 benchmark_config:
   name: c-full
   formats: [xml, html, json, yaml, toml]
-  operations: [parsing, generation, xpath, validation, c14n, diff, plan, xslt]
+  operations: [parsing, generation, xpath, xquery, validation, streaming, c14n, diff, plan, xslt, xslt30]
 serializers:
-    - {name: leptris, format: xml, version: '1.10.18', features: {xpath: true, html5: true, xslt: true}}
+    - {name: leptris, format: xml, version: '1.10.19', features: {xpath: true, html5: true, xslt: true}}
     - {name: yyjson, format: json, version: '0.13.0', features: {}}
     - {name: cjson, format: json, version: '1.7.19', features: {}}
     - {name: expat, format: xml, version: 'expat_2.7.4', features: {}}
@@ -31,31 +31,37 @@ serializers:
     - {name: rapidyaml, format: yaml, version: '0.7', features: {}}
 benchmark_result:
   parsing:
-    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000001800, iterations_per_second: 555555.549940}
-    - {adapter: libyaml, format: yaml, data_size: small, time_per_iteration: 0.000014300, iterations_per_second: 69930.069829}
-    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.003120667, iterations_per_second: 320.444349}
-    - {adapter: libyaml, format: yaml, data_size: medium, time_per_iteration: 0.011553333, iterations_per_second: 86.555107}
-    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.039888000, iterations_per_second: 25.070197}
-    - {adapter: libyaml, format: yaml, data_size: large, time_per_iteration: 0.146517000, iterations_per_second: 6.825147}
-    - {adapter: rapidyaml, format: yaml, data_size: small, time_per_iteration: 0.000001450, iterations_per_second: 689417.449216}
-    - {adapter: rapidyaml, format: yaml, data_size: medium, time_per_iteration: 0.001524689, iterations_per_second: 655.871316}
-    - {adapter: rapidyaml, format: yaml, data_size: large, time_per_iteration: 0.038734482, iterations_per_second: 25.816790}
+    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000001800, iterations_per_second: 555555.563976}
+    - {adapter: libyaml, format: yaml, data_size: small, time_per_iteration: 0.000010500, iterations_per_second: 95238.095169}
+    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.003342333, iterations_per_second: 299.192181}
+    - {adapter: libyaml, format: yaml, data_size: medium, time_per_iteration: 0.011573667, iterations_per_second: 86.403041}
+    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.047175000, iterations_per_second: 21.197668}
+    - {adapter: libyaml, format: yaml, data_size: large, time_per_iteration: 0.114213000, iterations_per_second: 8.755571}
+    - {adapter: rapidyaml, format: yaml, data_size: small, time_per_iteration: 0.000001470, iterations_per_second: 680364.671469}
+    - {adapter: rapidyaml, format: yaml, data_size: medium, time_per_iteration: 0.001548811, iterations_per_second: 645.656571}
+    - {adapter: rapidyaml, format: yaml, data_size: large, time_per_iteration: 0.054531739, iterations_per_second: 18.337944}
   generation:
-    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000006600, iterations_per_second: 151515.151376}
-    - {adapter: libyaml, format: yaml, data_size: small, time_per_iteration: 0.000034700, iterations_per_second: 28818.443792}
-    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.005528000, iterations_per_second: 180.897250}
-    - {adapter: libyaml, format: yaml, data_size: medium, time_per_iteration: 0.017586000, iterations_per_second: 56.863414}
-    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.071283000, iterations_per_second: 14.028590}
-    - {adapter: libyaml, format: yaml, data_size: large, time_per_iteration: 0.159546000, iterations_per_second: 6.267785}
-    - {adapter: rapidyaml, format: yaml, data_size: small, time_per_iteration: 0.000002166, iterations_per_second: 461659.200642}
-    - {adapter: rapidyaml, format: yaml, data_size: medium, time_per_iteration: 0.002085736, iterations_per_second: 479.446987}
-    - {adapter: rapidyaml, format: yaml, data_size: large, time_per_iteration: 0.049775133, iterations_per_second: 20.090353}
+    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000006500, iterations_per_second: 153846.153427}
+    - {adapter: libyaml, format: yaml, data_size: small, time_per_iteration: 0.000014700, iterations_per_second: 68027.210793}
+    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.004335333, iterations_per_second: 230.662771}
+    - {adapter: libyaml, format: yaml, data_size: medium, time_per_iteration: 0.013209333, iterations_per_second: 75.704048}
+    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.066235000, iterations_per_second: 15.097758}
+    - {adapter: libyaml, format: yaml, data_size: large, time_per_iteration: 0.205138000, iterations_per_second: 4.874767}
+    - {adapter: rapidyaml, format: yaml, data_size: small, time_per_iteration: 0.000002144, iterations_per_second: 466526.703535}
+    - {adapter: rapidyaml, format: yaml, data_size: medium, time_per_iteration: 0.002192769, iterations_per_second: 456.044390}
+    - {adapter: rapidyaml, format: yaml, data_size: large, time_per_iteration: 0.062939069, iterations_per_second: 15.888382}
   xpath:
+  xquery:
   validation:
+  streaming:
+    - {adapter: yeptris, format: yaml, data_size: small, time_per_iteration: 0.000013400, iterations_per_second: 74626.865733}
+    - {adapter: yeptris, format: yaml, data_size: medium, time_per_iteration: 0.003655667, iterations_per_second: 273.547916}
+    - {adapter: yeptris, format: yaml, data_size: large, time_per_iteration: 0.064254000, iterations_per_second: 15.563233}
   c14n:
   diff:
   plan:
-    - {adapter: yeptris-plan, format: yaml, data_size: small, time_per_iteration: 0.000006400, iterations_per_second: 156250.000394}
-    - {adapter: yeptris-plan, format: yaml, data_size: medium, time_per_iteration: 0.005079333, iterations_per_second: 196.876230}
-    - {adapter: yeptris-plan, format: yaml, data_size: large, time_per_iteration: 0.070269000, iterations_per_second: 14.231026}
+    - {adapter: yeptris-plan, format: yaml, data_size: small, time_per_iteration: 0.000003900, iterations_per_second: 256410.256310}
+    - {adapter: yeptris-plan, format: yaml, data_size: medium, time_per_iteration: 0.005619000, iterations_per_second: 177.967610}
+    - {adapter: yeptris-plan, format: yaml, data_size: large, time_per_iteration: 0.064679000, iterations_per_second: 15.460969}
   xslt:
+  xslt30:
