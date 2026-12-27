@@ -8,7 +8,7 @@ platform:
 benchmark_config:
   name: c-full
   formats: [xml, html, json, yaml, toml]
-  operations: [parsing, generation, xpath, validation, c14n, diff, plan, xslt]
+  operations: [parsing, generation, xpath, xquery, validation, streaming, c14n, diff, plan, xslt, xslt30]
 serializers:
     - {name: leptris, format: xml, version: '1.10.18', features: {xpath: true, html5: true, xslt: true}}
     - {name: yyjson, format: json, version: '0.13.0', features: {}}
@@ -32,55 +32,58 @@ serializers:
     - {name: nlohmann-json, format: json, version: '3.x', features: {}}
 benchmark_result:
   parsing:
-    - {adapter: yeptris, format: json, data_size: small, time_per_iteration: 0.000000130, iterations_per_second: 7680491.628526}
-    - {adapter: jansson, format: json, data_size: small, time_per_iteration: 0.000001444, iterations_per_second: 692424.871502}
-    - {adapter: yyjson, format: json, data_size: small, time_per_iteration: 0.000000062, iterations_per_second: 16103059.630821}
-    - {adapter: cjson, format: json, data_size: small, time_per_iteration: 0.000000404, iterations_per_second: 2477700.689403}
-    - {adapter: yeptris, format: json, data_size: medium, time_per_iteration: 0.000087662, iterations_per_second: 11407.451347}
-    - {adapter: jansson, format: json, data_size: medium, time_per_iteration: 0.002142527, iterations_per_second: 466.738576}
-    - {adapter: yyjson, format: json, data_size: medium, time_per_iteration: 0.000049434, iterations_per_second: 20228.855788}
-    - {adapter: cjson, format: json, data_size: medium, time_per_iteration: 0.000528253, iterations_per_second: 1893.032316}
-    - {adapter: yeptris, format: json, data_size: large, time_per_iteration: 0.001857671, iterations_per_second: 538.308452}
-    - {adapter: jansson, format: json, data_size: large, time_per_iteration: 0.035338781, iterations_per_second: 28.297524}
-    - {adapter: yyjson, format: json, data_size: large, time_per_iteration: 0.000655638, iterations_per_second: 1525.231911}
-    - {adapter: cjson, format: json, data_size: large, time_per_iteration: 0.015916808, iterations_per_second: 62.826667}
-    - {adapter: json-c, format: json, data_size: small, time_per_iteration: 0.000001796, iterations_per_second: 556854.883592}
-    - {adapter: json-c, format: json, data_size: medium, time_per_iteration: 0.001252669, iterations_per_second: 798.295692}
-    - {adapter: json-c, format: json, data_size: large, time_per_iteration: 0.037703596, iterations_per_second: 26.522669}
-    - {adapter: nlohmann-json, format: json, data_size: small, time_per_iteration: 0.000001029, iterations_per_second: 972195.214934}
-    - {adapter: nlohmann-json, format: json, data_size: medium, time_per_iteration: 0.001251283, iterations_per_second: 799.179509}
-    - {adapter: nlohmann-json, format: json, data_size: large, time_per_iteration: 0.027408123, iterations_per_second: 36.485534}
-    - {adapter: simdjson, format: json, data_size: small, time_per_iteration: 0.000000088, iterations_per_second: 11350737.728478}
-    - {adapter: simdjson, format: json, data_size: medium, time_per_iteration: 0.000059026, iterations_per_second: 16941.782389}
-    - {adapter: simdjson, format: json, data_size: large, time_per_iteration: 0.000740226, iterations_per_second: 1350.938767}
+    - {adapter: yeptris, format: json, data_size: small, time_per_iteration: 0.000000202, iterations_per_second: 4943153.644279}
+    - {adapter: jansson, format: json, data_size: small, time_per_iteration: 0.000001926, iterations_per_second: 519237.757482}
+    - {adapter: yyjson, format: json, data_size: small, time_per_iteration: 0.000000090, iterations_per_second: 11086474.369804}
+    - {adapter: cjson, format: json, data_size: small, time_per_iteration: 0.000000576, iterations_per_second: 1736714.141032}
+    - {adapter: yeptris, format: json, data_size: medium, time_per_iteration: 0.000115497, iterations_per_second: 8658.233548}
+    - {adapter: jansson, format: json, data_size: medium, time_per_iteration: 0.002693463, iterations_per_second: 371.269300}
+    - {adapter: yyjson, format: json, data_size: medium, time_per_iteration: 0.000076158, iterations_per_second: 13130.596915}
+    - {adapter: cjson, format: json, data_size: medium, time_per_iteration: 0.000719329, iterations_per_second: 1390.183819}
+    - {adapter: yeptris, format: json, data_size: large, time_per_iteration: 0.002352079, iterations_per_second: 425.155788}
+    - {adapter: jansson, format: json, data_size: large, time_per_iteration: 0.042348640, iterations_per_second: 23.613509}
+    - {adapter: yyjson, format: json, data_size: large, time_per_iteration: 0.000923990, iterations_per_second: 1082.262795}
+    - {adapter: cjson, format: json, data_size: large, time_per_iteration: 0.013050808, iterations_per_second: 76.623608}
+    - {adapter: json-c, format: json, data_size: small, time_per_iteration: 0.000002185, iterations_per_second: 457624.016635}
+    - {adapter: json-c, format: json, data_size: medium, time_per_iteration: 0.001767349, iterations_per_second: 565.819202}
+    - {adapter: json-c, format: json, data_size: large, time_per_iteration: 0.029589492, iterations_per_second: 33.795781}
+    - {adapter: nlohmann-json, format: json, data_size: small, time_per_iteration: 0.000002997, iterations_per_second: 333722.676342}
+    - {adapter: nlohmann-json, format: json, data_size: medium, time_per_iteration: 0.001780706, iterations_per_second: 561.575016}
+    - {adapter: nlohmann-json, format: json, data_size: large, time_per_iteration: 0.024686545, iterations_per_second: 40.507896}
+    - {adapter: simdjson, format: json, data_size: small, time_per_iteration: 0.000000123, iterations_per_second: 8116883.194301}
+    - {adapter: simdjson, format: json, data_size: medium, time_per_iteration: 0.000092683, iterations_per_second: 10789.503971}
+    - {adapter: simdjson, format: json, data_size: large, time_per_iteration: 0.001217312, iterations_per_second: 821.482085}
   generation:
-    - {adapter: yyjson, format: json, data_size: small, time_per_iteration: 0.000000123, iterations_per_second: 8116883.194301}
-    - {adapter: cjson, format: json, data_size: small, time_per_iteration: 0.000000961, iterations_per_second: 1040149.782374}
-    - {adapter: yeptris, format: json, data_size: small, time_per_iteration: 0.000000491, iterations_per_second: 2037905.031736}
-    - {adapter: jansson, format: json, data_size: small, time_per_iteration: 0.000002173, iterations_per_second: 460150.929646}
-    - {adapter: yyjson, format: json, data_size: medium, time_per_iteration: 0.000096051, iterations_per_second: 10411.099620}
-    - {adapter: cjson, format: json, data_size: medium, time_per_iteration: 0.000899229, iterations_per_second: 1112.063779}
-    - {adapter: yeptris, format: json, data_size: medium, time_per_iteration: 0.000216273, iterations_per_second: 4623.785678}
-    - {adapter: jansson, format: json, data_size: medium, time_per_iteration: 0.002769432, iterations_per_second: 361.084872}
-    - {adapter: yyjson, format: json, data_size: large, time_per_iteration: 0.001278147, iterations_per_second: 782.382621}
-    - {adapter: cjson, format: json, data_size: large, time_per_iteration: 0.035140302, iterations_per_second: 28.457354}
-    - {adapter: yeptris, format: json, data_size: large, time_per_iteration: 0.003938768, iterations_per_second: 253.886494}
-    - {adapter: jansson, format: json, data_size: large, time_per_iteration: 0.041895296, iterations_per_second: 23.869028}
-    - {adapter: json-c, format: json, data_size: small, time_per_iteration: 0.000002295, iterations_per_second: 435824.798203}
-    - {adapter: json-c, format: json, data_size: medium, time_per_iteration: 0.001664523, iterations_per_second: 600.772714}
-    - {adapter: json-c, format: json, data_size: large, time_per_iteration: 0.056326234, iterations_per_second: 17.753717}
-    - {adapter: nlohmann-json, format: json, data_size: small, time_per_iteration: 0.000001288, iterations_per_second: 776457.799745}
-    - {adapter: nlohmann-json, format: json, data_size: medium, time_per_iteration: 0.001547870, iterations_per_second: 646.048948}
-    - {adapter: nlohmann-json, format: json, data_size: large, time_per_iteration: 0.030407736, iterations_per_second: 32.886368}
+    - {adapter: yyjson, format: json, data_size: small, time_per_iteration: 0.000000155, iterations_per_second: 6439150.014985}
+    - {adapter: cjson, format: json, data_size: small, time_per_iteration: 0.000001292, iterations_per_second: 773993.810412}
+    - {adapter: yeptris, format: json, data_size: small, time_per_iteration: 0.000000627, iterations_per_second: 1594896.338946}
+    - {adapter: jansson, format: json, data_size: small, time_per_iteration: 0.000003061, iterations_per_second: 326733.320310}
+    - {adapter: yyjson, format: json, data_size: medium, time_per_iteration: 0.000144561, iterations_per_second: 6917.510987}
+    - {adapter: cjson, format: json, data_size: medium, time_per_iteration: 0.001197582, iterations_per_second: 835.015890}
+    - {adapter: yeptris, format: json, data_size: medium, time_per_iteration: 0.000306197, iterations_per_second: 3265.867763}
+    - {adapter: jansson, format: json, data_size: medium, time_per_iteration: 0.003649374, iterations_per_second: 274.019574}
+    - {adapter: yyjson, format: json, data_size: large, time_per_iteration: 0.001752747, iterations_per_second: 570.532998}
+    - {adapter: cjson, format: json, data_size: large, time_per_iteration: 0.029857726, iterations_per_second: 33.492169}
+    - {adapter: yeptris, format: json, data_size: large, time_per_iteration: 0.004662636, iterations_per_second: 214.470956}
+    - {adapter: jansson, format: json, data_size: large, time_per_iteration: 0.057532798, iterations_per_second: 17.381390}
+    - {adapter: json-c, format: json, data_size: small, time_per_iteration: 0.000002892, iterations_per_second: 345733.646900}
+    - {adapter: json-c, format: json, data_size: medium, time_per_iteration: 0.002345286, iterations_per_second: 426.387290}
+    - {adapter: json-c, format: json, data_size: large, time_per_iteration: 0.050211502, iterations_per_second: 19.915756}
+    - {adapter: nlohmann-json, format: json, data_size: small, time_per_iteration: 0.000001961, iterations_per_second: 509943.905181}
+    - {adapter: nlohmann-json, format: json, data_size: medium, time_per_iteration: 0.002349675, iterations_per_second: 425.590713}
+    - {adapter: nlohmann-json, format: json, data_size: large, time_per_iteration: 0.031421999, iterations_per_second: 31.824837}
   xpath:
+  xquery:
   validation:
-    - {adapter: yeptris-schema, format: json, data_size: small, time_per_iteration: 0.000005751, iterations_per_second: 173894.897867}
-    - {adapter: yeptris-schema, format: json, data_size: medium, time_per_iteration: 0.003491511, iterations_per_second: 286.408950}
-    - {adapter: yeptris-schema, format: json, data_size: large, time_per_iteration: 0.052521578, iterations_per_second: 19.039794}
+    - {adapter: yeptris-schema, format: json, data_size: small, time_per_iteration: 0.000007893, iterations_per_second: 126696.144664}
+    - {adapter: yeptris-schema, format: json, data_size: medium, time_per_iteration: 0.004816524, iterations_per_second: 207.618606}
+    - {adapter: yeptris-schema, format: json, data_size: large, time_per_iteration: 0.067264331, iterations_per_second: 14.866720}
+  streaming:
   c14n:
   diff:
   plan:
-    - {adapter: yeptris-plan, format: json, data_size: small, time_per_iteration: 0.000000801, iterations_per_second: 1248127.809066}
-    - {adapter: yeptris-plan, format: json, data_size: medium, time_per_iteration: 0.000431854, iterations_per_second: 2315.595614}
-    - {adapter: yeptris-plan, format: json, data_size: large, time_per_iteration: 0.007727621, iterations_per_second: 129.405932}
+    - {adapter: yeptris-plan, format: json, data_size: small, time_per_iteration: 0.000001090, iterations_per_second: 917683.767735}
+    - {adapter: yeptris-plan, format: json, data_size: medium, time_per_iteration: 0.000638544, iterations_per_second: 1566.062793}
+    - {adapter: yeptris-plan, format: json, data_size: large, time_per_iteration: 0.010243944, iterations_per_second: 97.618652}
   xslt:
+  xslt30:
