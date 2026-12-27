@@ -8,7 +8,7 @@ platform:
 benchmark_config:
   name: c-full
   formats: [xml, html, json, yaml, toml]
-  operations: [parsing, generation, xpath, validation, c14n, diff, plan, xslt]
+  operations: [parsing, generation, xpath, xquery, validation, streaming, c14n, diff, plan, xslt, xslt30]
 serializers:
     - {name: leptris, format: xml, version: '1.10.18', features: {xpath: true, html5: true, xslt: true}}
     - {name: yyjson, format: json, version: '0.13.0', features: {}}
@@ -30,67 +30,79 @@ serializers:
     - {name: pugixml, format: xml, version: '1.16', features: {}}
 benchmark_result:
   parsing:
-    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000000826, iterations_per_second: 1210067.763554}
-    - {adapter: libxml2, format: xml, data_size: small, time_per_iteration: 0.000005698, iterations_per_second: 175497.095523}
-    - {adapter: expat, format: xml, data_size: small, time_per_iteration: 0.000004533, iterations_per_second: 220628.792047}
-    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.000225613, iterations_per_second: 4432.375251}
-    - {adapter: libxml2, format: xml, data_size: medium, time_per_iteration: 0.003052370, iterations_per_second: 327.614316}
-    - {adapter: expat, format: xml, data_size: medium, time_per_iteration: 0.002095975, iterations_per_second: 477.104927}
-    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.005989628, iterations_per_second: 166.955277}
-    - {adapter: libxml2, format: xml, data_size: large, time_per_iteration: 0.046204459, iterations_per_second: 21.642933}
-    - {adapter: expat, format: xml, data_size: large, time_per_iteration: 0.028603342, iterations_per_second: 34.960950}
-    - {adapter: pugixml, format: xml, data_size: small, time_per_iteration: 0.000000480, iterations_per_second: 2083333.333659}
-    - {adapter: pugixml, format: xml, data_size: medium, time_per_iteration: 0.000335359, iterations_per_second: 2981.882084}
-    - {adapter: pugixml, format: xml, data_size: large, time_per_iteration: 0.011111304, iterations_per_second: 89.998438}
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000000848, iterations_per_second: 1179245.284257}
+    - {adapter: libxml2, format: xml, data_size: small, time_per_iteration: 0.000005608, iterations_per_second: 178303.972633}
+    - {adapter: expat, format: xml, data_size: small, time_per_iteration: 0.000004596, iterations_per_second: 217589.973516}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.000235319, iterations_per_second: 4249.556630}
+    - {adapter: libxml2, format: xml, data_size: medium, time_per_iteration: 0.002642396, iterations_per_second: 378.444460}
+    - {adapter: expat, format: xml, data_size: medium, time_per_iteration: 0.002112495, iterations_per_second: 473.373901}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.005808527, iterations_per_second: 172.160687}
+    - {adapter: libxml2, format: xml, data_size: large, time_per_iteration: 0.051088757, iterations_per_second: 19.573778}
+    - {adapter: expat, format: xml, data_size: large, time_per_iteration: 0.028709461, iterations_per_second: 34.831723}
+    - {adapter: pugixml, format: xml, data_size: small, time_per_iteration: 0.000000470, iterations_per_second: 2126302.359345}
+    - {adapter: pugixml, format: xml, data_size: medium, time_per_iteration: 0.000337491, iterations_per_second: 2963.044904}
+    - {adapter: pugixml, format: xml, data_size: large, time_per_iteration: 0.004738685, iterations_per_second: 211.029009}
   generation:
-    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000000740, iterations_per_second: 1351351.348535}
-    - {adapter: libxml2, format: xml, data_size: small, time_per_iteration: 0.000007247, iterations_per_second: 137991.941300}
-    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.000424115, iterations_per_second: 2357.852908}
-    - {adapter: libxml2, format: xml, data_size: medium, time_per_iteration: 0.003678312, iterations_per_second: 271.863858}
-    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.008810791, iterations_per_second: 113.497188}
-    - {adapter: libxml2, format: xml, data_size: large, time_per_iteration: 0.059773083, iterations_per_second: 16.729938}
-    - {adapter: pugixml, format: xml, data_size: small, time_per_iteration: 0.000000775, iterations_per_second: 1290156.109176}
-    - {adapter: pugixml, format: xml, data_size: medium, time_per_iteration: 0.000647759, iterations_per_second: 1543.784031}
-    - {adapter: pugixml, format: xml, data_size: large, time_per_iteration: 0.015264940, iterations_per_second: 65.509593}
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000000759, iterations_per_second: 1317349.490484}
+    - {adapter: libxml2, format: xml, data_size: small, time_per_iteration: 0.000007080, iterations_per_second: 141236.953237}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.000427814, iterations_per_second: 2337.466233}
+    - {adapter: libxml2, format: xml, data_size: medium, time_per_iteration: 0.004416109, iterations_per_second: 226.443686}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.008698203, iterations_per_second: 114.966275}
+    - {adapter: libxml2, format: xml, data_size: large, time_per_iteration: 0.066094478, iterations_per_second: 15.129857}
+    - {adapter: pugixml, format: xml, data_size: small, time_per_iteration: 0.000000752, iterations_per_second: 1329787.234585}
+    - {adapter: pugixml, format: xml, data_size: medium, time_per_iteration: 0.000643658, iterations_per_second: 1553.620090}
+    - {adapter: pugixml, format: xml, data_size: large, time_per_iteration: 0.009064068, iterations_per_second: 110.325739}
   xpath:
-    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000001225, iterations_per_second: 816459.828934}
-    - {adapter: libxml2, format: xml, data_size: small, time_per_iteration: 0.000011029, iterations_per_second: 90670.051698}
-    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.000596159, iterations_per_second: 1677.403915}
-    - {adapter: libxml2, format: xml, data_size: medium, time_per_iteration: 0.003689204, iterations_per_second: 271.061158}
-    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.010168019, iterations_per_second: 98.347574}
-    - {adapter: libxml2, format: xml, data_size: large, time_per_iteration: 0.055703463, iterations_per_second: 17.952205}
-    - {adapter: pugixml, format: xml, data_size: small, time_per_iteration: 0.000001579, iterations_per_second: 633232.016241}
-    - {adapter: pugixml, format: xml, data_size: medium, time_per_iteration: 0.000850031, iterations_per_second: 1176.427683}
-    - {adapter: pugixml, format: xml, data_size: large, time_per_iteration: 0.017487834, iterations_per_second: 57.182610}
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000001256, iterations_per_second: 796241.739107}
+    - {adapter: libxml2, format: xml, data_size: small, time_per_iteration: 0.000013372, iterations_per_second: 74783.128938}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.000598830, iterations_per_second: 1669.923946}
+    - {adapter: libxml2, format: xml, data_size: medium, time_per_iteration: 0.003681504, iterations_per_second: 271.628093}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.010056430, iterations_per_second: 99.438866}
+    - {adapter: libxml2, format: xml, data_size: large, time_per_iteration: 0.059985019, iterations_per_second: 16.670829}
+    - {adapter: pugixml, format: xml, data_size: small, time_per_iteration: 0.000001574, iterations_per_second: 635202.948253}
+    - {adapter: pugixml, format: xml, data_size: medium, time_per_iteration: 0.000875030, iterations_per_second: 1142.817525}
+    - {adapter: pugixml, format: xml, data_size: large, time_per_iteration: 0.011161671, iterations_per_second: 89.592320}
+  xquery:
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000006265, iterations_per_second: 159611.824052}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.002822541, iterations_per_second: 354.290649}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.043221679, iterations_per_second: 23.136538}
   validation:
-    - {adapter: leptris-xsd, format: xml, data_size: small, time_per_iteration: 0.000004279, iterations_per_second: 233699.462597}
-    - {adapter: leptris-schematron, format: xml, data_size: small, time_per_iteration: 0.000003513, iterations_per_second: 284689.403859}
-    - {adapter: libxml2-xsd, format: xml, data_size: small, time_per_iteration: 0.000007433, iterations_per_second: 134531.561110}
-    - {adapter: leptris-xsd, format: xml, data_size: medium, time_per_iteration: 0.005121167, iterations_per_second: 195.267980}
-    - {adapter: leptris-schematron, format: xml, data_size: medium, time_per_iteration: 0.004264168, iterations_per_second: 234.512355}
-    - {adapter: libxml2-xsd, format: xml, data_size: medium, time_per_iteration: 0.004678904, iterations_per_second: 213.725250}
-    - {adapter: leptris-xsd, format: xml, data_size: large, time_per_iteration: 0.617209043, iterations_per_second: 1.620197}
-    - {adapter: leptris-schematron, format: xml, data_size: large, time_per_iteration: 0.087377508, iterations_per_second: 11.444593}
-    - {adapter: libxml2-xsd, format: xml, data_size: large, time_per_iteration: 0.074129560, iterations_per_second: 13.489895}
+    - {adapter: leptris-xsd, format: xml, data_size: small, time_per_iteration: 0.000004239, iterations_per_second: 235904.694479}
+    - {adapter: leptris-schematron, format: xml, data_size: small, time_per_iteration: 0.000003370, iterations_per_second: 296718.295685}
+    - {adapter: libxml2-xsd, format: xml, data_size: small, time_per_iteration: 0.000007455, iterations_per_second: 134129.166391}
+    - {adapter: leptris-xsd, format: xml, data_size: medium, time_per_iteration: 0.005100397, iterations_per_second: 196.063156}
+    - {adapter: leptris-schematron, format: xml, data_size: medium, time_per_iteration: 0.004288781, iterations_per_second: 233.166487}
+    - {adapter: libxml2-xsd, format: xml, data_size: medium, time_per_iteration: 0.004709051, iterations_per_second: 212.357012}
+    - {adapter: leptris-xsd, format: xml, data_size: large, time_per_iteration: 0.656487927, iterations_per_second: 1.523257}
+    - {adapter: leptris-schematron, format: xml, data_size: large, time_per_iteration: 0.111087430, iterations_per_second: 9.001919}
+    - {adapter: libxml2-xsd, format: xml, data_size: large, time_per_iteration: 0.083787393, iterations_per_second: 11.934970}
+  streaming:
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000000370, iterations_per_second: 2705627.710628}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.000291558, iterations_per_second: 3429.849292}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.004127103, iterations_per_second: 242.300713}
   c14n:
-    - {adapter: leptris-c14n, format: xml, data_size: small, time_per_iteration: 0.000002277, iterations_per_second: 439077.936511}
-    - {adapter: libxml2-c14n, format: xml, data_size: small, time_per_iteration: 0.000008623, iterations_per_second: 115971.610130}
-    - {adapter: leptris-c14n, format: xml, data_size: medium, time_per_iteration: 0.002274859, iterations_per_second: 439.587620}
-    - {adapter: libxml2-c14n, format: xml, data_size: medium, time_per_iteration: 0.006036900, iterations_per_second: 165.647932}
-    - {adapter: leptris-c14n, format: xml, data_size: large, time_per_iteration: 0.033555828, iterations_per_second: 29.801083}
-    - {adapter: libxml2-c14n, format: xml, data_size: large, time_per_iteration: 0.095847618, iterations_per_second: 10.433227}
+    - {adapter: leptris-c14n, format: xml, data_size: small, time_per_iteration: 0.000002278, iterations_per_second: 438943.025703}
+    - {adapter: libxml2-c14n, format: xml, data_size: small, time_per_iteration: 0.000008721, iterations_per_second: 114664.434504}
+    - {adapter: leptris-c14n, format: xml, data_size: medium, time_per_iteration: 0.002285109, iterations_per_second: 437.615950}
+    - {adapter: libxml2-c14n, format: xml, data_size: medium, time_per_iteration: 0.006232876, iterations_per_second: 160.439579}
+    - {adapter: leptris-c14n, format: xml, data_size: large, time_per_iteration: 0.033811120, iterations_per_second: 29.576068}
+    - {adapter: libxml2-c14n, format: xml, data_size: large, time_per_iteration: 0.100894288, iterations_per_second: 9.911364}
   diff:
-    - {adapter: leptris-diff, format: xml, data_size: small, time_per_iteration: 0.000004923, iterations_per_second: 203128.173987}
-    - {adapter: leptris-diff, format: xml, data_size: medium, time_per_iteration: 0.004695372, iterations_per_second: 212.975655}
-    - {adapter: leptris-diff, format: xml, data_size: large, time_per_iteration: 0.070777724, iterations_per_second: 14.128739}
+    - {adapter: leptris-diff, format: xml, data_size: small, time_per_iteration: 0.000004811, iterations_per_second: 207861.314909}
+    - {adapter: leptris-diff, format: xml, data_size: medium, time_per_iteration: 0.004604001, iterations_per_second: 217.202370}
+    - {adapter: leptris-diff, format: xml, data_size: large, time_per_iteration: 0.071001990, iterations_per_second: 14.084112}
   plan:
-    - {adapter: leptris-plan, format: xml, data_size: small, time_per_iteration: 0.000001986, iterations_per_second: 503448.622924}
-    - {adapter: leptris-plan, format: xml, data_size: medium, time_per_iteration: 0.001901867, iterations_per_second: 525.799030}
-    - {adapter: leptris-plan, format: xml, data_size: large, time_per_iteration: 0.041160079, iterations_per_second: 24.295386}
+    - {adapter: leptris-plan, format: xml, data_size: small, time_per_iteration: 0.000001994, iterations_per_second: 501429.072549}
+    - {adapter: leptris-plan, format: xml, data_size: medium, time_per_iteration: 0.001913340, iterations_per_second: 522.646354}
+    - {adapter: leptris-plan, format: xml, data_size: large, time_per_iteration: 0.042634397, iterations_per_second: 23.455240}
   xslt:
-    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000035360, iterations_per_second: 28280.702945}
-    - {adapter: libxslt, format: xml, data_size: small, time_per_iteration: 0.000058195, iterations_per_second: 17183.488730}
-    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.001474663, iterations_per_second: 678.120882}
-    - {adapter: libxslt, format: xml, data_size: medium, time_per_iteration: 0.004302057, iterations_per_second: 232.446925}
-    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.020019072, iterations_per_second: 49.952365}
-    - {adapter: libxslt, format: xml, data_size: large, time_per_iteration: 0.069509501, iterations_per_second: 14.386522}
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000032729, iterations_per_second: 30553.756281}
+    - {adapter: libxslt, format: xml, data_size: small, time_per_iteration: 0.000053809, iterations_per_second: 18584.389856}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.001495895, iterations_per_second: 668.496267}
+    - {adapter: libxslt, format: xml, data_size: medium, time_per_iteration: 0.004533026, iterations_per_second: 220.603191}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.020362595, iterations_per_second: 49.109654}
+    - {adapter: libxslt, format: xml, data_size: large, time_per_iteration: 0.069577064, iterations_per_second: 14.372552}
+  xslt30:
+    - {adapter: leptris, format: xml, data_size: small, time_per_iteration: 0.000065454, iterations_per_second: 15277.835069}
+    - {adapter: leptris, format: xml, data_size: medium, time_per_iteration: 0.003215122, iterations_per_second: 311.030156}
+    - {adapter: leptris, format: xml, data_size: large, time_per_iteration: 0.037227387, iterations_per_second: 26.861944}
