@@ -8,7 +8,7 @@ platform:
   ruby_platform: arm64-darwin24
   ruby_build_tag: '3.4'
 metadata:
-  created_at: '2026-12-27T11:49:15Z'
+  created_at: '2026-12-27T13:57:17Z'
   benchmark_config_path: config/benchmarks/full-toml.yml
   environment_config_path: config/environments/ci-ruby-3.4.yml
   tags:
@@ -20,7 +20,7 @@ environment_config:
   name: ci-ruby-3.4-macos-26
   description: CI environment for Ruby 3.4 on macos-26
   kind: local
-  created_at: '2026-12-27T11:48:08Z'
+  created_at: '2026-12-27T13:56:00Z'
   ruby_build_tag: '3.4'
 benchmark_config:
   name: full-toml
@@ -39,6 +39,7 @@ benchmark_config:
   - parsing
   - generation
   - streaming
+  - validation
   - plan
   - memory
 benchmark_result:
@@ -251,6 +252,14 @@ benchmark_result:
       arrays_of_tables: true
       inline_tables: true
       multiline_strings: true
+  - format: toml
+    name: teptris-schema
+    version: 0.3.39.5
+    features:
+      comments: false
+      arrays_of_tables: false
+      inline_tables: false
+      multiline_strings: false
   - format: cbor
     name: cbor
     version: 0.6.2.2
@@ -267,18 +276,96 @@ benchmark_result:
   - adapter: toml-rb
     format: toml
     data_size: small
-    time_per_iterations: 0.0002829999999960364
-    time_per_iteration: 2.8299999999603643e-05
-    iterations_per_second: 35335.68904643129
+    time_per_iterations: 0.00025599999997893974
+    time_per_iteration: 2.5599999997893973e-05
+    iterations_per_second: 39062.50000321354
     iterations_count: 10
   - adapter: tomlib
     format: toml
     data_size: small
-    time_per_iterations: 3.800000001774606e-05
-    time_per_iteration: 3.800000001774606e-06
-    iterations_per_second: 263157.89461394696
+    time_per_iterations: 4.999999998744897e-05
+    time_per_iteration: 4.9999999987448975e-06
+    iterations_per_second: 200000.0000502041
     iterations_count: 10
   - adapter: tomlrb
+    format: toml
+    data_size: small
+    time_per_iterations: 0.0001079999999831216
+    time_per_iteration: 1.079999999831216e-05
+    iterations_per_second: 92592.5926070631
+    iterations_count: 10
+  - adapter: teptris
+    format: toml
+    data_size: small
+    time_per_iterations: 4.099999998175008e-05
+    time_per_iteration: 4.099999998175008e-06
+    iterations_per_second: 243902.4391329561
+    iterations_count: 10
+  - adapter: toml-rb
+    format: toml
+    data_size: medium
+    time_per_iterations: 0.015590000000003101
+    time_per_iteration: 0.0051966666666677
+    iterations_per_second: 192.43104554197583
+    iterations_count: 3
+  - adapter: tomlib
+    format: toml
+    data_size: medium
+    time_per_iterations: 0.004586999999986574
+    time_per_iteration: 0.0015289999999955246
+    iterations_per_second: 654.022236757964
+    iterations_count: 3
+  - adapter: tomlrb
+    format: toml
+    data_size: medium
+    time_per_iterations: 0.006719000000003916
+    time_per_iteration: 0.002239666666667972
+    iterations_per_second: 446.49501413874856
+    iterations_count: 3
+  - adapter: teptris
+    format: toml
+    data_size: medium
+    time_per_iterations: 0.0007930000000158088
+    time_per_iteration: 0.00026433333333860293
+    iterations_per_second: 3783.1021436824635
+    iterations_count: 3
+  - adapter: toml-rb
+    format: toml
+    data_size: large
+    time_per_iterations: 0.0513520000000085
+    time_per_iteration: 0.0513520000000085
+    iterations_per_second: 19.47343823025071
+    iterations_count: 1
+  - adapter: tomlib
+    format: toml
+    data_size: large
+    time_per_iterations: 0.008329000000003361
+    time_per_iteration: 0.008329000000003361
+    iterations_per_second: 120.06243246483328
+    iterations_count: 1
+  - adapter: tomlrb
+    format: toml
+    data_size: large
+    time_per_iterations: 0.01570300000000202
+    time_per_iteration: 0.01570300000000202
+    iterations_per_second: 63.682098961973594
+    iterations_count: 1
+  - adapter: teptris
+    format: toml
+    data_size: large
+    time_per_iterations: 0.002161999999998443
+    time_per_iteration: 0.002161999999998443
+    iterations_per_second: 462.53469010209074
+    iterations_count: 1
+  generation:
+  - adapter: toml-rb
+    format: toml
+    data_size: small
+    time_per_iterations: 0.00042799999999942884
+    time_per_iteration: 4.2799999999942886e-05
+    iterations_per_second: 23364.485981339592
+    iterations_count: 10
+  - adapter: tomlib
     format: toml
     data_size: small
     time_per_iterations: 0.00011500000002229172
@@ -288,129 +375,51 @@ benchmark_result:
   - adapter: teptris
     format: toml
     data_size: small
-    time_per_iterations: 3.9999999984274837e-05
-    time_per_iteration: 3.999999998427484e-06
-    iterations_per_second: 250000.00009828227
+    time_per_iterations: 7.099999999127249e-05
+    time_per_iteration: 7.099999999127249e-06
+    iterations_per_second: 140845.07043984826
     iterations_count: 10
   - adapter: toml-rb
     format: toml
     data_size: medium
-    time_per_iterations: 0.009399999999999409
-    time_per_iteration: 0.003133333333333136
-    iterations_per_second: 319.14893617023284
+    time_per_iterations: 0.015350000000012187
+    time_per_iteration: 0.005116666666670729
+    iterations_per_second: 195.43973941352561
     iterations_count: 3
   - adapter: tomlib
     format: toml
     data_size: medium
-    time_per_iterations: 0.0010860000000150194
-    time_per_iteration: 0.0003620000000050065
-    iterations_per_second: 2762.430939188315
-    iterations_count: 3
-  - adapter: tomlrb
-    format: toml
-    data_size: medium
-    time_per_iterations: 0.003019999999992251
-    time_per_iteration: 0.0010066666666640838
-    iterations_per_second: 993.3774834462574
+    time_per_iterations: 0.0038120000000105847
+    time_per_iteration: 0.001270666666670195
+    iterations_per_second: 786.9884575004381
     iterations_count: 3
   - adapter: teptris
     format: toml
     data_size: medium
-    time_per_iterations: 0.00030399999999985994
-    time_per_iteration: 0.00010133333333328665
-    iterations_per_second: 9868.421052636126
+    time_per_iterations: 0.0012100000000145883
+    time_per_iteration: 0.0004033333333381961
+    iterations_per_second: 2479.338842945315
     iterations_count: 3
   - adapter: toml-rb
     format: toml
     data_size: large
-    time_per_iterations: 0.037696000000011054
-    time_per_iteration: 0.037696000000011054
-    iterations_per_second: 26.528013582335173
+    time_per_iterations: 0.06512699999998972
+    time_per_iteration: 0.06512699999998972
+    iterations_per_second: 15.354614829489426
     iterations_count: 1
   - adapter: tomlib
     format: toml
     data_size: large
-    time_per_iterations: 0.0059029999999893334
-    time_per_iteration: 0.0059029999999893334
-    iterations_per_second: 169.4053870916156
-    iterations_count: 1
-  - adapter: tomlrb
-    format: toml
-    data_size: large
-    time_per_iterations: 0.01380299999999579
-    time_per_iteration: 0.01380299999999579
-    iterations_per_second: 72.44801854671483
+    time_per_iterations: 0.01724300000000767
+    time_per_iteration: 0.01724300000000767
+    iterations_per_second: 57.994548512414035
     iterations_count: 1
   - adapter: teptris
     format: toml
     data_size: large
-    time_per_iterations: 0.0019489999999962038
-    time_per_iteration: 0.0019489999999962038
-    iterations_per_second: 513.0836326331184
-    iterations_count: 1
-  generation:
-  - adapter: toml-rb
-    format: toml
-    data_size: small
-    time_per_iterations: 0.0004199999999912052
-    time_per_iteration: 4.199999999912052e-05
-    iterations_per_second: 23809.523810022383
-    iterations_count: 10
-  - adapter: tomlib
-    format: toml
-    data_size: small
-    time_per_iterations: 0.00012300000000209366
-    time_per_iteration: 1.2300000000209365e-05
-    iterations_per_second: 81300.8130067462
-    iterations_count: 10
-  - adapter: teptris
-    format: toml
-    data_size: small
-    time_per_iterations: 5.899999999314787e-05
-    time_per_iteration: 5.899999999314787e-06
-    iterations_per_second: 169491.5254434132
-    iterations_count: 10
-  - adapter: toml-rb
-    format: toml
-    data_size: medium
-    time_per_iterations: 0.014428999999978487
-    time_per_iteration: 0.004809666666659496
-    iterations_per_second: 207.91461639784274
-    iterations_count: 3
-  - adapter: tomlib
-    format: toml
-    data_size: medium
-    time_per_iterations: 0.0033939999999859083
-    time_per_iteration: 0.0011313333333286362
-    iterations_per_second: 883.9127872753259
-    iterations_count: 3
-  - adapter: teptris
-    format: toml
-    data_size: medium
-    time_per_iterations: 0.0004680000000121254
-    time_per_iteration: 0.0001560000000040418
-    iterations_per_second: 6410.256410090327
-    iterations_count: 3
-  - adapter: toml-rb
-    format: toml
-    data_size: large
-    time_per_iterations: 0.05678499999999076
-    time_per_iteration: 0.05678499999999076
-    iterations_per_second: 17.610284406096024
-    iterations_count: 1
-  - adapter: tomlib
-    format: toml
-    data_size: large
-    time_per_iterations: 0.015381000000019185
-    time_per_iteration: 0.015381000000019185
-    iterations_per_second: 65.01527859038767
-    iterations_count: 1
-  - adapter: teptris
-    format: toml
-    data_size: large
-    time_per_iterations: 0.0028100000000108594
-    time_per_iteration: 0.0028100000000108594
-    iterations_per_second: 355.87188611962114
+    time_per_iterations: 0.0030739999999980228
+    time_per_iteration: 0.0030739999999980228
+    iterations_per_second: 325.3090435916211
     iterations_count: 1
   memory:
   - adapter: toml-rb
@@ -497,25 +506,47 @@ benchmark_result:
     total_retained: 0
     allocated_memory: 930000
     retained_memory: 0
+  validation:
+  - adapter: teptris-schema
+    format: toml
+    data_size: small
+    time_per_iterations: 6.300000001147055e-05
+    time_per_iteration: 6.300000001147054e-06
+    iterations_per_second: 158730.1587012584
+    iterations_count: 10
+  - adapter: teptris-schema
+    format: toml
+    data_size: medium
+    time_per_iterations: 0.0007200000000011642
+    time_per_iteration: 0.00024000000000038804
+    iterations_per_second: 4166.666666659929
+    iterations_count: 3
+  - adapter: teptris-schema
+    format: toml
+    data_size: large
+    time_per_iterations: 0.0030779999999879237
+    time_per_iteration: 0.0030779999999879237
+    iterations_per_second: 324.88628979984514
+    iterations_count: 1
   plan:
   - adapter: teptris
     format: toml
     data_size: small
-    time_per_iterations: 5.5000000003246896e-05
-    time_per_iteration: 5.50000000032469e-06
-    iterations_per_second: 181818.18180744827
+    time_per_iterations: 4.5999999997548e-05
+    time_per_iteration: 4.5999999997548e-06
+    iterations_per_second: 217391.30435941397
     iterations_count: 10
   - adapter: teptris
     format: toml
     data_size: medium
-    time_per_iterations: 0.00032999999999105967
-    time_per_iteration: 0.00010999999999701988
-    iterations_per_second: 9090.909091155381
+    time_per_iterations: 0.0003100000000131331
+    time_per_iteration: 0.00010333333333771104
+    iterations_per_second: 9677.419354428726
     iterations_count: 3
   - adapter: teptris
     format: toml
     data_size: large
-    time_per_iterations: 0.0010039999999946758
-    time_per_iteration: 0.0010039999999946758
-    iterations_per_second: 996.0159362602619
+    time_per_iterations: 0.0010619999999903484
+    time_per_iteration: 0.0010619999999903484
+    iterations_per_second: 941.6195856959398
     iterations_count: 1
